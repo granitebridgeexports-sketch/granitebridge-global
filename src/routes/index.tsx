@@ -1,3 +1,4 @@
+import { useLocalization, localizedHead } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
@@ -35,23 +36,27 @@ import { QuoteForm } from "@/components/site/QuoteForm";
 import { PremiumStoneCollection } from "@/components/site/PremiumStoneCollection";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  head: localizedHead((_context, translate) => ({
     meta: [
-      { title: "GraniteBridge Exports — Premium Indian Granite for Global Projects" },
+      { title: translate("GraniteBridge Exports — Premium Indian Granite for Global Projects") },
       {
         name: "description",
-        content:
+        content: translate(
           "GraniteBridge Exports Pvt Ltd supplies premium Indian granite to importers, distributors, developers and construction companies across Europe and the Middle East.",
+        ),
       },
-      { property: "og:title", content: "GraniteBridge Exports — Premium Indian Granite Worldwide" },
+      {
+        property: "og:title",
+        content: translate("GraniteBridge Exports — Premium Indian Granite Worldwide"),
+      },
       {
         property: "og:description",
-        content: "A company that connects the world's buyers with high-quality Indian granite.",
+        content: translate(
+          "A company that connects the world's buyers with high-quality Indian granite.",
+        ),
       },
       { property: "og:image", content: "/og-image.jpg" },
-      { property: "og:url", content: "/" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -60,8 +65,9 @@ export const Route = createFileRoute("/")({
           "@type": "Organization",
           name: "GraniteBridge Exports Pvt Ltd",
           url: "/",
-          description:
+          description: translate(
             "Premium Indian granite export company supplying slabs, tiles, and monuments worldwide.",
+          ),
           address: {
             "@type": "PostalAddress",
             addressCountry: "IN",
@@ -71,7 +77,7 @@ export const Route = createFileRoute("/")({
         }),
       },
     ],
-  }),
+  })),
   component: HomePage,
 });
 
@@ -106,8 +112,7 @@ const PREMIUM_ITEMS = [
   },
   {
     name: "Stone Wash Basin",
-    description:
-      "Hand-carved natural stone vessel sink with organic textures for boutique hotels.",
+    description: "Hand-carved natural stone vessel sink with organic textures for boutique hotels.",
     image: "/premium-collection/stone-wash-basin.png",
     category: "Bath & Spa",
   },
@@ -120,8 +125,7 @@ const PREMIUM_ITEMS = [
   },
   {
     name: "Marble Dining Table",
-    description:
-      "Statuario marble dining table with bold veining and clean geometric lines.",
+    description: "Statuario marble dining table with bold veining and clean geometric lines.",
     image: "/premium-collection/marble-dining-table.png",
     category: "Furniture",
   },
@@ -134,14 +138,14 @@ const PREMIUM_ITEMS = [
   },
   {
     name: "Stone Console Table",
-    description:
-      "Elegant marble console table with dramatic veining and gold-finished legs.",
+    description: "Elegant marble console table with dramatic veining and gold-finished legs.",
     image: "/premium-collection/stone-console-table.png",
     category: "Furniture",
   },
 ];
 
 function ExploreProducts() {
+  const { translate, href } = useLocalization();
   return (
     <section
       id="explore-products"
@@ -164,15 +168,16 @@ function ExploreProducts() {
         <Reveal>
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">Explore Our Products</span>
+            <span className="eyebrow">{translate("Explore Our Products")}</span>
           </div>
           <h2 className="font-display text-4xl lg:text-6xl max-w-4xl">
-            The complete GraniteBridge range —{" "}
-            <span className="text-gold italic">granite slabs to luxury stone.</span>
+            {translate("The complete GraniteBridge range —")}{" "}
+            <span className="text-gold italic">{translate("granite slabs to luxury stone.")}</span>
           </h2>
           <p className="mt-6 text-bone/60 leading-relaxed max-w-2xl text-lg">
-            From premium export-grade granite slabs to bespoke stone furniture and home essentials.
-            Every product is sourced, inspected, and shipped to international standards.
+            {translate(
+              "From premium export-grade granite slabs to bespoke stone furniture and home essentials. Every product is sourced, inspected, and shipped to international standards.",
+            )}
           </p>
         </Reveal>
 
@@ -182,7 +187,7 @@ function ExploreProducts() {
             <div className="flex items-center gap-3 mb-10">
               <span className="h-px w-8 bg-gold/40" />
               <span className="text-[10px] uppercase tracking-[0.3em] text-gold font-semibold">
-                Export-Grade Granite
+                {translate("Export-Grade Granite")}
               </span>
             </div>
           </Reveal>
@@ -204,7 +209,7 @@ function ExploreProducts() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent opacity-50" />
                     <div className="absolute top-3 left-3 bg-black/50 backdrop-blur-sm border border-white/10 rounded-full px-2.5 py-1">
                       <span className="text-[9px] uppercase tracking-[0.2em] text-gold font-semibold">
-                        {p.family} Granite
+                        {translate(p.family + " Granite")}
                       </span>
                     </div>
                   </div>
@@ -213,10 +218,10 @@ function ExploreProducts() {
                       {p.name}
                     </h3>
                     <p className="mt-2 text-[13px] text-bone/45 leading-relaxed flex-1 line-clamp-2">
-                      {p.description}
+                      {translate(p.description)}
                     </p>
                     <div className="mt-4 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
-                      <span>View Product</span>
+                      <span>{translate("View Product")}</span>
                       <ArrowRight className="size-3 group-hover:translate-x-1 transition-transform duration-300" />
                     </div>
                   </div>
@@ -234,7 +239,7 @@ function ExploreProducts() {
             <div className="flex items-center gap-3 mb-10">
               <span className="h-px w-8 bg-gold/40" />
               <span className="text-[10px] uppercase tracking-[0.3em] text-gold font-semibold">
-                Premium Stone Home Essentials
+                {translate("Premium Stone Home Essentials")}
               </span>
             </div>
           </Reveal>
@@ -242,32 +247,32 @@ function ExploreProducts() {
             {PREMIUM_ITEMS.map((item, i) => (
               <Reveal key={item.name} delay={i * 0.04}>
                 <a
-                  href="/#premium-stone-collection"
+                  href={href("/#premium-stone-collection")}
                   className="group relative flex flex-col bg-[#141414] border border-white/5 hover:border-gold/30 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_rgba(201,166,107,0.12)] h-full rounded-xl"
                 >
                   <div className="aspect-[4/3] overflow-hidden relative">
                     <img
                       src={item.image}
-                      alt={item.name}
+                      alt={translate(item.name)}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent opacity-50" />
                     <div className="absolute top-3 left-3 bg-black/50 backdrop-blur-sm border border-white/10 rounded-full px-2.5 py-1">
                       <span className="text-[9px] uppercase tracking-[0.2em] text-gold font-semibold">
-                        {item.category}
+                        {translate(item.category)}
                       </span>
                     </div>
                   </div>
                   <div className="flex flex-col flex-1 p-5">
                     <h3 className="font-display text-lg text-bone group-hover:text-gold transition-colors duration-300 leading-tight">
-                      {item.name}
+                      {translate(item.name)}
                     </h3>
                     <p className="mt-2 text-[13px] text-bone/45 leading-relaxed flex-1 line-clamp-2">
-                      {item.description}
+                      {translate(item.description)}
                     </p>
                     <div className="mt-4 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
-                      <span>Explore</span>
+                      <span>{translate("Explore")}</span>
                       <ArrowRight className="size-3 group-hover:translate-x-1 transition-transform duration-300" />
                     </div>
                   </div>
@@ -281,11 +286,8 @@ function ExploreProducts() {
         {/* Bottom CTA */}
         <Reveal delay={0.1}>
           <div className="text-center mt-20">
-            <Link
-              to="/products"
-              className="btn-ghost-light inline-flex items-center gap-2"
-            >
-              View Full Catalogue <ArrowRight className="size-4" />
+            <Link to="/products" className="btn-ghost-light inline-flex items-center gap-2">
+              {translate("View Full Catalogue")} <ArrowRight className="size-4" />
             </Link>
           </div>
         </Reveal>
@@ -295,13 +297,14 @@ function ExploreProducts() {
 }
 
 function Hero() {
+  const { translate, whatsapp } = useLocalization();
   return (
     <section className="relative h-[85vh] md:h-screen lg:h-screen lg:min-h-screen w-full overflow-hidden lg:overflow-visible flex items-center bg-[#050505]">
       {/* Background Image — full-bleed, centered for maximum showroom visibility */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <img
           src="/hero-showroom.jpg"
-          alt="Premium luxury granite showroom with polished Indian stone slabs"
+          alt={translate("Premium luxury granite showroom with polished Indian stone slabs")}
           className="w-full h-full object-cover object-center"
           fetchPriority="high"
           decoding="async"
@@ -344,7 +347,7 @@ function Hero() {
                 letterSpacing: "clamp(4px, 1.2vw, 6px)",
               }}
             >
-              Bridging India's Finest Granite with Global Markets
+              {translate("Bridging India's Finest Granite with Global Markets")}
             </span>
             <span className="h-px w-6 md:w-8 bg-[#C9A45C] shrink-0" />
           </div>
@@ -359,7 +362,9 @@ function Hero() {
               textShadow: "0 2px 30px rgba(0,0,0,0.7), 0 1px 3px rgba(0,0,0,0.5)",
             }}
           >
-            &ldquo;A company that connects the world&rsquo;s buyers with high-quality Indian granite.&rdquo;
+            {translate(
+              "“A company that connects the world’s buyers with high-quality Indian granite.”",
+            )}
           </h1>
 
           {/* Description */}
@@ -373,8 +378,9 @@ function Hero() {
               textShadow: "0 1px 8px rgba(0,0,0,0.5)",
             }}
           >
-            We source, inspect and export premium granite directly from trusted Indian quarries to
-            importers, distributors and construction projects worldwide.
+            {translate(
+              "We source, inspect and export premium granite directly from trusted Indian quarries to importers, distributors and construction projects worldwide.",
+            )}
           </p>
 
           {/* Buttons — full-width stacked on mobile, inline on desktop */}
@@ -383,15 +389,17 @@ function Hero() {
               to="/contact"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 h-[54px] sm:h-auto sm:py-4 bg-[#D4AF6A] text-[#111111] rounded-full font-semibold transition-all duration-300 hover:bg-[#E0BB76] hover:-translate-y-[2px] shadow-lg hover:shadow-xl active:translate-y-0 text-xs uppercase tracking-widest"
             >
-              Request Quote <ArrowRight className="size-4" />
+              {translate("Request Quote")} <ArrowRight className="size-4" />
             </Link>
             <a
-              href="https://wa.me/919392753192?text=Hello%20GraniteBridge%20Exports%2C%20I%20am%20interested%20in%20requesting%20a%20commercial%20quote%20for%20Indian%20granite."
+              href={whatsapp(
+                "Hello GraniteBridge Exports, I am interested in requesting a commercial quote for Indian granite.",
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 h-[54px] sm:h-auto sm:py-4 bg-white/10 backdrop-blur-sm border border-white/30 text-white rounded-full font-semibold transition-all duration-300 hover:bg-white/20 hover:border-white/50 hover:-translate-y-[2px] text-xs uppercase tracking-widest"
             >
-              WhatsApp Us
+              {translate("WhatsApp Us")}
             </a>
           </div>
         </div>
@@ -419,6 +427,7 @@ const BADGES = [
 ];
 
 function Marquee() {
+  const { translate } = useLocalization();
   return (
     <div className="bg-onyx border-y border-white/5 py-6 overflow-hidden">
       <div
@@ -431,11 +440,15 @@ function Marquee() {
             className="text-bone/40 text-[11px] uppercase tracking-[0.32em] flex items-center gap-3"
           >
             <span className="size-1 rounded-full bg-gold" />
-            {b}
+            {translate(b)}
           </span>
         ))}
       </div>
-      <style>{`@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }`}</style>
+      <style>
+        {translate(
+          "@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }",
+        )}
+      </style>
     </div>
   );
 }
@@ -449,39 +462,39 @@ const STATS = [
 ];
 
 function About() {
+  const { translate } = useLocalization();
   return (
     <section className="py-28 lg:py-40 bg-bone">
       <div className="container-wide grid gap-16 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">The Company</span>
+            <span className="eyebrow">{translate("The Company")}</span>
           </div>
           <h2 className="font-display text-4xl lg:text-6xl leading-[1.05] text-onyx">
-            Bridging India's finest quarries with the world's leading projects.
+            {translate("Bridging India's finest quarries with the world's leading projects.")}
           </h2>
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-7 lg:pt-4">
           <p className="text-lg leading-relaxed text-onyx/70">
-            GraniteBridge Exports Pvt Ltd is a professional Indian granite export company — not a
-            broker or marketplace. We procure granite directly from trusted Indian suppliers and
-            manufacturing partners, conduct rigorous quality inspections, manage export
-            documentation, container loading, and international shipping.
+            {translate(
+              "GraniteBridge Exports Pvt Ltd is a professional Indian granite export company — not a broker or marketplace. We procure granite directly from trusted Indian suppliers and manufacturing partners, conduct rigorous quality inspections, manage export documentation, container loading, and international shipping.",
+            )}
           </p>
           <p className="mt-6 text-lg leading-relaxed text-onyx/70">
-            We take full responsibility for quality, procurement, customer support, and timely
-            delivery — built for buyers handling large commercial orders and long-term supply
-            contracts.
+            {translate(
+              "We take full responsibility for quality, procurement, customer support, and timely delivery — built for buyers handling large commercial orders and long-term supply contracts.",
+            )}
           </p>
 
           <div className="mt-14 grid grid-cols-2 sm:grid-cols-5 gap-x-6 gap-y-10 border-t border-onyx/10 pt-12">
             {STATS.map((s) => (
               <div key={s.l} className="group/stat">
                 <div className="font-display text-4xl text-onyx group-hover/stat:text-gold transition-colors duration-300">
-                  {s.n}
+                  {translate(s.n)}
                 </div>
                 <div className="mt-2 text-[11px] uppercase tracking-[0.18em] text-onyx/50 group-hover/stat:text-onyx transition-colors duration-300">
-                  {s.l}
+                  {translate(s.l)}
                 </div>
               </div>
             ))}
@@ -493,6 +506,7 @@ function About() {
 }
 
 function Products() {
+  const { translate } = useLocalization();
   return (
     <section className="py-28 lg:py-40 bg-onyx text-bone">
       <div className="container-wide">
@@ -500,15 +514,15 @@ function Products() {
           <Reveal>
             <div className="flex items-center gap-3 mb-6">
               <span className="hairline" />
-              <span className="eyebrow">Catalogue</span>
+              <span className="eyebrow">{translate("Catalogue")}</span>
             </div>
             <h2 className="font-display text-4xl lg:text-6xl max-w-3xl">
-              Premium granite, curated for international specification.
+              {translate("Premium granite, curated for international specification.")}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <Link to="/products" className="btn-ghost-light">
-              View Full Catalogue
+              {translate("View Full Catalogue")}
             </Link>
           </Reveal>
         </div>
@@ -534,7 +548,7 @@ function Products() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="text-[10px] uppercase tracking-[0.28em] text-gold">
-                        {p.family} Granite
+                        {translate(p.family + " Granite")}
                       </span>
                       <span className="text-[10px] text-bone/40">
                         {p.origin.split(",")[1] || p.origin}
@@ -546,30 +560,36 @@ function Products() {
                     {/* Best For */}
                     <div className="flex items-center gap-1.5 flex-wrap mt-2.5">
                       <span className="text-[9px] uppercase tracking-[0.22em] text-gold/70 font-semibold shrink-0">
-                        Best For
+                        {translate("Best For")}
                       </span>
                       {p.bestFor.map((label) => (
                         <span
                           key={label}
                           className="text-[9px] uppercase tracking-[0.16em] text-bone/50 border border-white/10 px-2 py-0.5 rounded-full"
                         >
-                          {label}
+                          {translate(label)}
                         </span>
                       ))}
                     </div>
-                    <p className="text-sm text-bone/50 mt-3 leading-relaxed">{p.description}</p>
+                    <p className="text-sm text-bone/50 mt-3 leading-relaxed">
+                      {translate(p.description)}
+                    </p>
                   </div>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-white/5 flex flex-col gap-2">
                   <div className="flex justify-between text-[11px] text-bone/40">
-                    <span>Thickness: {p.thickness.slice(0, 2).join(" / ")}</span>
-                    <span>Finishes: {p.finishes.slice(0, 2).join(", ")}</span>
+                    <span>
+                      {translate("Thickness:")} {p.thickness.slice(0, 2).join(" / ")}
+                    </span>
+                    <span>
+                      {translate("Finishes:")} {p.finishes.slice(0, 2).join(", ")}
+                    </span>
                   </div>
                   <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-gold mt-1">
-                    <span>View Specifications</span>
+                    <span>{translate("View Specifications")}</span>
                     <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-300">
-                      Inquire Now <ArrowRight className="size-3" />
+                      {translate("Inquire Now")} <ArrowRight className="size-3" />
                     </span>
                   </div>
                 </div>
@@ -616,16 +636,17 @@ const WHY = [
 ];
 
 function WhyUs() {
+  const { translate } = useLocalization();
   return (
     <section className="py-28 lg:py-40 bg-bone">
       <div className="container-wide">
         <Reveal>
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">Why GraniteBridge</span>
+            <span className="eyebrow">{translate("Why GraniteBridge")}</span>
           </div>
           <h2 className="font-display text-4xl lg:text-6xl max-w-3xl text-onyx">
-            Built for buyers who demand consistency, paperwork, and follow-through.
+            {translate("Built for buyers who demand consistency, paperwork, and follow-through.")}
           </h2>
         </Reveal>
 
@@ -637,8 +658,8 @@ function WhyUs() {
                   <div className="inline-flex size-12 items-center justify-center rounded-full bg-[#F7F5F2] text-gold mb-8 transition-transform duration-500 hover:rotate-6">
                     <w.icon className="size-5" strokeWidth={1.4} />
                   </div>
-                  <h3 className="font-display text-xl text-onyx">{w.t}</h3>
-                  <p className="mt-3 text-sm text-onyx/60 leading-relaxed">{w.d}</p>
+                  <h3 className="font-display text-xl text-onyx">{translate(w.t)}</h3>
+                  <p className="mt-3 text-sm text-onyx/60 leading-relaxed">{translate(w.d)}</p>
                 </div>
               </div>
             </Reveal>
@@ -707,6 +728,7 @@ const STEPS = [
 ];
 
 function Process() {
+  const { translate } = useLocalization();
   return (
     <section
       id="process"
@@ -720,10 +742,10 @@ function Process() {
         <Reveal>
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">The Export Process</span>
+            <span className="eyebrow">{translate("The Export Process")}</span>
           </div>
           <h2 className="font-display text-4xl lg:text-6xl max-w-3xl">
-            From quarry to your destination port — nine deliberate stages.
+            {translate("From quarry to your destination port — nine deliberate stages.")}
           </h2>
         </Reveal>
 
@@ -734,7 +756,7 @@ function Process() {
                 <div>
                   <div className="flex justify-between items-start mb-6">
                     <div className="font-display text-5xl text-gold/20 group-hover:text-gold transition-all duration-500">
-                      {s.n}
+                      {translate(s.n)}
                     </div>
                     <s.icon
                       className="size-6 text-gold/40 group-hover:text-gold group-hover:scale-110 transition-all duration-500"
@@ -742,9 +764,9 @@ function Process() {
                     />
                   </div>
                   <h3 className="font-display text-2xl text-bone group-hover:text-gold transition-colors duration-300">
-                    {s.t}
+                    {translate(s.t)}
                   </h3>
-                  <p className="mt-3 text-sm text-bone/60 leading-relaxed">{s.d}</p>
+                  <p className="mt-3 text-sm text-bone/60 leading-relaxed">{translate(s.d)}</p>
                 </div>
               </div>
             </Reveal>
@@ -831,6 +853,7 @@ const PORTS = [
 ];
 
 function Markets() {
+  const { translate } = useLocalization();
   const [hoveredPort, setHoveredPort] = useState<(typeof PORTS)[0] | null>(null);
 
   return (
@@ -844,15 +867,15 @@ function Markets() {
           <Reveal className="lg:col-span-4">
             <div className="flex items-center gap-3 mb-6">
               <span className="hairline" />
-              <span className="eyebrow">Export Markets</span>
+              <span className="eyebrow">{translate("Export Markets")}</span>
             </div>
             <h2 className="font-display text-4xl lg:text-6xl mb-6">
-              Global logistics, predictable transit times.
+              {translate("Global logistics, predictable transit times.")}
             </h2>
             <p className="text-bone/70 leading-relaxed">
-              We ship container loads from Chennai, Krishnapatnam, and Tuticorin ports directly to
-              key global trading hubs. Hover over any destination port to check standard B2B sea
-              transit timelines.
+              {translate(
+                "We ship container loads from Chennai, Krishnapatnam, and Tuticorin ports directly to key global trading hubs. Hover over any destination port to check standard B2B sea transit timelines.",
+              )}
             </p>
 
             <div className="mt-8 p-6 bg-[#1A1A1A] border border-white/5 rounded-2xl min-h-[160px] flex flex-col justify-center">
@@ -860,16 +883,21 @@ function Markets() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">
-                      {hoveredPort.region}
+                      {translate(hoveredPort.region)}
                     </span>
                     <span className="text-[10px] text-bone/40 flex items-center gap-1">
-                      <Clock className="size-3" /> {hoveredPort.days} Days Transit
+                      <Clock className="size-3" /> {hoveredPort.days} {translate("Days Transit")}
                     </span>
                   </div>
-                  <h4 className="font-display text-2xl text-bone mb-1">{hoveredPort.name}</h4>
-                  <p className="text-sm text-gold/80 font-medium mb-2">{hoveredPort.port}</p>
+                  <h4 className="font-display text-2xl text-bone mb-1">
+                    {translate(hoveredPort.name)}
+                  </h4>
+                  <p className="text-sm text-gold/80 font-medium mb-2">
+                    {translate(hoveredPort.port)}
+                  </p>
                   <p className="text-xs text-bone/50">
-                    {hoveredPort.transit} route from Indian East Coast ports.
+                    {translate(hoveredPort.transit)}{" "}
+                    {translate("route from Indian East Coast ports.")}
                   </p>
                 </div>
               ) : (
@@ -878,7 +906,9 @@ function Markets() {
                     className="size-8 text-gold/30 mx-auto mb-3 animate-pulse"
                     strokeWidth={1}
                   />
-                  Hover over the shipping destination ports on the map to view transit details.
+                  {translate(
+                    "Hover over the shipping destination ports on the map to view transit details.",
+                  )}
                 </div>
               )}
             </div>
@@ -904,17 +934,11 @@ function Markets() {
           <Reveal delay={0.15} className="lg:col-span-8">
             <div className="relative aspect-[16/9] bg-[#0A0A0A] border border-white/5 rounded-3xl overflow-hidden shadow-2xl p-4">
               <svg viewBox="250 80 550 280" className="w-full h-full select-none">
-                <style>{`
-                  @keyframes pulseGlow {
-                    0% { r: 4px; opacity: 0.8; }
-                    50% { r: 12px; opacity: 0.2; }
-                    100% { r: 4px; opacity: 0.8; }
-                  }
-                  .pulse-ring {
-                    transform-origin: center;
-                    animation: pulseGlow 2.5s infinite ease-in-out;
-                  }
-                `}</style>
+                <style>
+                  {translate(
+                    "\n                  @keyframes pulseGlow {\n                    0% { r: 4px; opacity: 0.8; }\n                    50% { r: 12px; opacity: 0.2; }\n                    100% { r: 4px; opacity: 0.8; }\n                  }\n                  .pulse-ring {\n                    transform-origin: center;\n                    animation: pulseGlow 2.5s infinite ease-in-out;\n                  }\n                ",
+                  )}
+                </style>
 
                 {/* Grid Pattern in SVG background */}
                 <defs>
@@ -966,7 +990,7 @@ function Markets() {
                     fill="#C9A66B"
                     className="text-[9px] uppercase tracking-[0.2em] font-bold"
                   >
-                    Origin (IN)
+                    {translate("Origin (IN)")}
                   </text>
                 </g>
 
@@ -1014,7 +1038,7 @@ function Markets() {
               {/* Ocean Overlay Details */}
               <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-md border border-white/5 rounded px-3.5 py-2 text-[10px] text-bone/50 tracking-wider flex items-center gap-2">
                 <span className="size-2 rounded-full bg-gold inline-block animate-pulse" />
-                Indian Port Terminals Direct Connection
+                {translate("Indian Port Terminals Direct Connection")}
               </div>
             </div>
           </Reveal>
@@ -1032,6 +1056,7 @@ const GALLERY = [
 ];
 
 function Gallery() {
+  const { translate } = useLocalization();
   return (
     <section className="py-28 lg:py-40 bg-onyx text-bone">
       <div className="container-wide">
@@ -1039,10 +1064,10 @@ function Gallery() {
           <Reveal>
             <div className="flex items-center gap-3 mb-6">
               <span className="hairline" />
-              <span className="eyebrow">Projects</span>
+              <span className="eyebrow">{translate("Projects")}</span>
             </div>
             <h2 className="font-display text-4xl lg:text-6xl max-w-2xl">
-              Stone that ends up in extraordinary places.
+              {translate("Stone that ends up in extraordinary places.")}
             </h2>
           </Reveal>
         </div>
@@ -1053,17 +1078,17 @@ function Gallery() {
               <figure className="group relative overflow-hidden aspect-[3/4] border border-white/5 hover:border-gold/30 transition-colors duration-500 shadow-2xl">
                 <img
                   src={g.src}
-                  alt={g.t}
+                  alt={translate(g.t)}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-onyx via-onyx/40 to-transparent group-hover:via-onyx/20 transition-all duration-700" />
                 <figcaption className="absolute bottom-6 left-6 right-6">
                   <div className="text-[10px] uppercase tracking-[0.28em] text-gold mb-1">
-                    Project Type
+                    {translate("Project Type")}
                   </div>
                   <div className="font-display text-2xl text-bone group-hover:text-gold transition-colors duration-300">
-                    {g.t}
+                    {translate(g.t)}
                   </div>
                 </figcaption>
               </figure>
@@ -1097,16 +1122,17 @@ const TESTIMONIALS = [
 ];
 
 function Testimonials() {
+  const { translate } = useLocalization();
   return (
     <section className="py-28 lg:py-40 bg-bone">
       <div className="container-wide">
         <Reveal>
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">Voices from Our Buyers</span>
+            <span className="eyebrow">{translate("Voices from Our Buyers")}</span>
           </div>
           <h2 className="font-display text-4xl lg:text-6xl max-w-3xl text-onyx">
-            Long-term partners across Europe.
+            {translate("Long-term partners across Europe.")}
           </h2>
         </Reveal>
 
@@ -1117,11 +1143,13 @@ function Testimonials() {
                 <svg className="size-8 text-gold/30 mb-6" viewBox="0 0 32 32" fill="currentColor">
                   <path d="M12 8H4v8h4c0 4-2 6-4 6v4c6 0 12-4 12-12V8zm16 0h-8v8h4c0 4-2 6-4 6v4c6 0 12-4 12-12V8h-4z" />
                 </svg>
-                <p className="font-display text-lg leading-relaxed text-onyx flex-1">"{t.q}"</p>
+                <p className="font-display text-lg leading-relaxed text-onyx flex-1">
+                  "{translate(t.q)}"
+                </p>
                 <footer className="mt-8 pt-6 border-t border-[#E5E2DD]">
-                  <div className="font-semibold text-onyx text-sm">{t.n}</div>
+                  <div className="font-semibold text-onyx text-sm">{translate(t.n)}</div>
                   <div className="text-xs text-onyx/50 mt-1">
-                    {t.c} · {t.co}
+                    {translate(t.c)} · {translate(t.co)}
                   </div>
                 </footer>
               </blockquote>
@@ -1169,22 +1197,23 @@ const FAQS = [
 ];
 
 function FAQ() {
+  const { translate } = useLocalization();
   return (
     <section className="py-28 lg:py-40 bg-bone border-t border-onyx/5">
       <div className="container-wide grid gap-16 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">FAQ</span>
+            <span className="eyebrow">{translate("FAQ")}</span>
           </div>
           <h2 className="font-display text-4xl lg:text-5xl text-onyx">
-            Common questions from international buyers.
+            {translate("Common questions from international buyers.")}
           </h2>
           <p className="mt-6 text-onyx/60">
-            Don't see your question? Our export desk replies within 24 hours.
+            {translate("Don't see your question? Our export desk replies within 24 hours.")}
           </p>
           <Link to="/contact" className="btn-ghost-dark rounded-full mt-8 inline-flex">
-            Ask Our Team
+            {translate("Ask Our Team")}
           </Link>
         </Reveal>
         <div className="lg:col-span-8">
@@ -1193,13 +1222,13 @@ function FAQ() {
               <details key={i} className="group py-6">
                 <summary className="flex items-center justify-between cursor-pointer list-none">
                   <span className="font-display text-xl text-onyx pr-6 group-hover:text-gold transition-colors duration-300">
-                    {f.q}
+                    {translate(f.q)}
                   </span>
                   <span className="size-8 rounded-full border border-onyx/20 flex items-center justify-center text-onyx/60 group-hover:border-gold group-hover:text-gold group-open:rotate-45 transition-all duration-300">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-onyx/65 leading-relaxed max-w-2xl">{f.a}</p>
+                <p className="mt-4 text-onyx/65 leading-relaxed max-w-2xl">{translate(f.a)}</p>
               </details>
             ))}
           </div>
@@ -1210,14 +1239,19 @@ function FAQ() {
 }
 
 function ContactCTA() {
+  const { translate } = useLocalization();
   const contactDetails = (
     <div className="mt-12 space-y-4 text-sm">
       <div>
-        <span className="text-bone/40 text-xs uppercase tracking-[0.22em]">Email</span>
+        <span className="text-bone/40 text-xs uppercase tracking-[0.22em]">
+          {translate("Email")}
+        </span>
         <div className="mt-1">granitebridgeexports@gmail.com</div>
       </div>
       <div>
-        <span className="text-bone/40 text-xs uppercase tracking-[0.22em]">Phone / WhatsApp</span>
+        <span className="text-bone/40 text-xs uppercase tracking-[0.22em]">
+          {translate("Phone / WhatsApp")}
+        </span>
         <div className="mt-1.5 space-y-1 text-bone">
           <a href="tel:+919392753192" className="block hover:text-gold transition-colors">
             +91 93927 53192
@@ -1228,15 +1262,19 @@ function ContactCTA() {
         </div>
       </div>
       <div>
-        <span className="text-bone/40 text-xs uppercase tracking-[0.22em]">Directors</span>
+        <span className="text-bone/40 text-xs uppercase tracking-[0.22em]">
+          {translate("Directors")}
+        </span>
         <div className="mt-1.5 space-y-1 text-bone">
-          <div>RAYALA SAI SRUJAN</div>
-          <div>KANDHIMALLA SAI KARTHIK</div>
+          <div>{translate("RAYALA SAI SRUJAN")}</div>
+          <div>{translate("KANDHIMALLA SAI KARTHIK")}</div>
         </div>
       </div>
       <div>
-        <span className="text-bone/40 text-xs uppercase tracking-[0.22em]">Headquarters</span>
-        <div className="mt-1">Khammam · Telangana · India</div>
+        <span className="text-bone/40 text-xs uppercase tracking-[0.22em]">
+          {translate("Headquarters")}
+        </span>
+        <div className="mt-1">{translate("Khammam · Telangana · India")}</div>
       </div>
     </div>
   );
@@ -1252,14 +1290,16 @@ function ContactCTA() {
           <Reveal>
             <div className="flex items-center gap-3 mb-6">
               <span className="hairline" />
-              <span className="eyebrow">Start a Conversation</span>
+              <span className="eyebrow">{translate("Start a Conversation")}</span>
             </div>
             <h2 className="font-display text-4xl lg:text-6xl leading-[1.05]">
-              Get a quotation within <span className="text-gold italic">24 hours.</span>
+              {translate("Get a quotation within")}{" "}
+              <span className="text-gold italic">{translate("24 hours.")}</span>
             </h2>
             <p className="mt-6 text-bone/65 leading-relaxed max-w-md">
-              Tell us about your project, destination port, and requirements. A dedicated export
-              coordinator will respond — direct, no call centers.
+              {translate(
+                "Tell us about your project, destination port, and requirements. A dedicated export coordinator will respond — direct, no call centers.",
+              )}
             </p>
             <div className="hidden lg:block">{contactDetails}</div>
           </Reveal>

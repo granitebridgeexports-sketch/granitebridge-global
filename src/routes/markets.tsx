@@ -1,3 +1,4 @@
+import { useLocalization, localizedHead } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import shippingImg from "@/assets/shipping.jpg";
 import { Reveal } from "@/components/site/Reveal";
@@ -72,27 +73,29 @@ const MARKETS = [
 ];
 
 export const Route = createFileRoute("/markets")({
-  head: () => ({
+  head: localizedHead((_context, translate) => ({
     meta: [
-      { title: "Global Markets — Granite Export to Europe & Middle East | GraniteBridge" },
+      {
+        title: translate("Global Markets — Granite Export to Europe & Middle East | GraniteBridge"),
+      },
       {
         name: "description",
-        content:
+        content: translate(
           "GraniteBridge exports premium Indian granite to Germany, Spain, Italy, France, Netherlands, Belgium, Cyprus, UK, Greece, Poland, and the Middle East.",
+        ),
       },
-      { property: "og:title", content: "Markets We Serve | GraniteBridge" },
+      { property: "og:title", content: translate("Markets We Serve | GraniteBridge") },
       {
         property: "og:description",
-        content: "Leading international markets across Europe and the Middle East.",
+        content: translate("Leading international markets across Europe and the Middle East."),
       },
-      { property: "og:url", content: "/markets" },
     ],
-    links: [{ rel: "canonical", href: "/markets" }],
-  }),
+  })),
   component: MarketsPage,
 });
 
 function MarketsPage() {
+  const { translate } = useLocalization();
   return (
     <>
       <section className="relative pt-40 pb-24 bg-onyx text-bone overflow-hidden">
@@ -105,11 +108,13 @@ function MarketsPage() {
         <div className="container-wide relative">
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">Markets We Serve</span>
+            <span className="eyebrow">{translate("Markets We Serve")}</span>
           </div>
           <h1 className="font-display text-5xl lg:text-7xl max-w-4xl leading-[1]">
-            Containers shipped to{" "}
-            <span className="italic text-gold font-light">leading international markets.</span>
+            {translate("Containers shipped to")}{" "}
+            <span className="italic text-gold font-light">
+              {translate("leading international markets.")}
+            </span>
           </h1>
         </div>
       </section>
@@ -125,17 +130,17 @@ function MarketsPage() {
               >
                 <div className="flex items-baseline justify-between">
                   <h2 className="font-display text-3xl text-onyx group-hover:text-gold transition-colors duration-300">
-                    {m.c}
+                    {translate(m.c)}
                   </h2>
                   <span className="text-[10px] uppercase tracking-[0.28em] text-gold group-hover:translate-x-1 transition-all duration-300">
-                    View →
+                    {translate("View →")}
                   </span>
                 </div>
                 <div className="text-[10px] uppercase tracking-[0.22em] text-onyx/40 mt-3">
-                  Port of Entry
+                  {translate("Port of Entry")}
                 </div>
-                <div className="text-sm text-onyx/70 mt-1">{m.port}</div>
-                <p className="mt-5 text-onyx/60 text-sm leading-relaxed">{m.note}</p>
+                <div className="text-sm text-onyx/70 mt-1">{translate(m.port)}</div>
+                <p className="mt-5 text-onyx/60 text-sm leading-relaxed">{translate(m.note)}</p>
               </Link>
             </Reveal>
           ))}

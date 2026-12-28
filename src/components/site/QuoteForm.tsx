@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useLocalization } from "@/lib/i18n";
+import { useId, useState } from "react";
 import { toast } from "sonner";
 
 const COUNTRIES = [
@@ -19,6 +20,8 @@ const COUNTRIES = [
 ];
 
 export function QuoteForm({ dark = false }: { dark?: boolean }) {
+  const { translate } = useLocalization();
+  const fieldId = useId();
   const [loading, setLoading] = useState(false);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -66,12 +69,12 @@ export function QuoteForm({ dark = false }: { dark?: boolean }) {
       if (!res.ok) throw new Error(await res.text());
 
       form.reset();
-      toast.success("Inquiry received!", {
-        description: "Our export team will respond within 24 hours.",
+      toast.success(translate("Inquiry received!"), {
+        description: translate("Our export team will respond within 24 hours."),
       });
     } catch {
-      toast.error("Submission failed", {
-        description: "Please email us directly at granitebridgeexports@gmail.com",
+      toast.error(translate("Submission failed"), {
+        description: translate("Please email us directly at granitebridgeexports@gmail.com"),
       });
     } finally {
       setLoading(false);
@@ -85,63 +88,145 @@ export function QuoteForm({ dark = false }: { dark?: boolean }) {
   const lbl = `text-[10px] uppercase tracking-[0.22em] ${dark ? "text-bone/50" : "text-onyx/50"} mb-1 block`;
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-6 md:grid-cols-2">
+    <form
+      aria-label={translate("Request Quote")}
+      onSubmit={onSubmit}
+      onInvalid={(event) => {
+        const field = event.target;
+        if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) {
+          if (field.validity.valueMissing)
+            field.setCustomValidity(translate("Please complete this field."));
+          else if (field.validity.typeMismatch)
+            field.setCustomValidity(translate("Please enter a valid email address."));
+        }
+      }}
+      onInput={(event) => {
+        const field = event.target;
+        if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement)
+          field.setCustomValidity("");
+      }}
+      className="grid gap-6 md:grid-cols-2"
+    >
       <div>
-        <label className={lbl}>Full Name *</label>
-        <input required name="name" className={inp} placeholder="John Müller" />
+        <label className={lbl} htmlFor={fieldId + "-name"}>
+          {translate("Full Name *")}
+        </label>
+        <input
+          required
+          name="name"
+          id={fieldId + "-name"}
+          className={inp}
+          placeholder="John Müller"
+        />
       </div>
       <div>
-        <label className={lbl}>Company *</label>
-        <input required name="company" className={inp} placeholder="Acme Stone GmbH" />
+        <label className={lbl} htmlFor={fieldId + "-company"}>
+          {translate("Company *")}
+        </label>
+        <input
+          required
+          name="company"
+          id={fieldId + "-company"}
+          className={inp}
+          placeholder="Acme Stone GmbH"
+        />
       </div>
       <div>
-        <label className={lbl}>Country *</label>
-        <select required name="country" className={`${inp} appearance-none`}>
+        <label className={lbl} htmlFor={fieldId + "-country"}>
+          {translate("Country *")}
+        </label>
+        <select
+          required
+          name="country"
+          id={fieldId + "-country"}
+          className={`${inp} appearance-none`}
+        >
           <option value="" className="text-onyx">
-            Select country
+            {translate("Select country")}
           </option>
           {COUNTRIES.map((c) => (
             <option key={c} value={c} className="text-onyx">
-              {c}
+              {translate(c)}
             </option>
           ))}
         </select>
       </div>
       <div>
-        <label className={lbl}>Destination Port</label>
-        <input name="port" className={inp} placeholder="e.g. Hamburg, Valencia" />
+        <label className={lbl} htmlFor={fieldId + "-port"}>
+          {translate("Destination Port")}
+        </label>
+        <input
+          name="port"
+          id={fieldId + "-port"}
+          className={inp}
+          placeholder={translate("e.g. Hamburg, Valencia")}
+        />
       </div>
       <div>
-        <label className={lbl}>Email *</label>
-        <input required type="email" name="email" className={inp} placeholder="you@company.com" />
+        <label className={lbl} htmlFor={fieldId + "-email"}>
+          {translate("Email *")}
+        </label>
+        <input
+          required
+          type="email"
+          name="email"
+          id={fieldId + "-email"}
+          className={inp}
+          placeholder="you@company.com"
+        />
       </div>
       <div>
-        <label className={lbl}>Phone</label>
-        <input name="phone" className={inp} placeholder="+49 30 1234 5678" />
+        <label className={lbl} htmlFor={fieldId + "-phone"}>
+          {translate("Phone")}
+        </label>
+        <input
+          name="phone"
+          id={fieldId + "-phone"}
+          className={inp}
+          placeholder="+49 30 1234 5678"
+        />
       </div>
       <div>
-        <label className={lbl}>Product Requirement *</label>
-        <input required name="product" className={inp} placeholder="Black Galaxy slabs 18mm" />
+        <label className={lbl} htmlFor={fieldId + "-product"}>
+          {translate("Product Requirement *")}
+        </label>
+        <input
+          required
+          name="product"
+          id={fieldId + "-product"}
+          className={inp}
+          placeholder={translate("Black Galaxy slabs 18mm")}
+        />
       </div>
       <div>
-        <label className={lbl}>Quantity</label>
-        <input name="qty" className={inp} placeholder="2 × 40ft containers" />
+        <label className={lbl} htmlFor={fieldId + "-qty"}>
+          {translate("Quantity")}
+        </label>
+        <input
+          name="qty"
+          id={fieldId + "-qty"}
+          className={inp}
+          placeholder={translate("2 × 40ft containers")}
+        />
       </div>
       <div className="md:col-span-2">
-        <label className={lbl}>Project Details</label>
+        <label className={lbl} htmlFor={fieldId + "-message"}>
+          {translate("Project Details")}
+        </label>
         <textarea
           name="message"
+          id={fieldId + "-message"}
           rows={4}
           className={`${inp} resize-none`}
-          placeholder="Tell us about your project, timeline, finishes, dimensions…"
+          placeholder={translate("Tell us about your project, timeline, finishes, dimensions…")}
         />
       </div>
       <div className="md:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-6 pt-2">
         <button type="submit" disabled={loading} className="btn-gold rounded-full">
-          {loading ? "Sending…" : "Get a Quotation in 24 Hours"}
+          {loading ? translate("Sending…") : translate("Get a Quotation in 24 Hours")}
         </button>
         <span className={`text-xs ${dark ? "text-bone/40" : "text-onyx/50"}`}>
-          Direct response from our export desk. No intermediaries.
+          {translate("Direct response from our export desk. No intermediaries.")}
         </span>
       </div>
     </form>

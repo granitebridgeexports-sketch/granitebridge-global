@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
+@source not "./lib/locales";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -303,4 +304,51 @@
   &:active {
     transform: translateY(0);
   }
+}
+
+/* Localized text can grow without changing the English layout. */
+html:not([lang="en"]) {
+  overflow-wrap: anywhere;
+}
+html:not([lang="en"]) .btn-gold,
+html:not([lang="en"]) .btn-ghost-dark {
+  white-space: normal;
+}
+html:not([lang="en"]) main h1 + p {
+  max-inline-size: 100%;
+}
+html:not([lang="en"]) main h1 {
+  text-wrap: balance;
+}
+html:not([lang="en"]) main .lg\:whitespace-nowrap {
+  white-space: normal;
+}
+html[lang="el"] .font-display {
+  font-family: "Noto Sans", Georgia, serif;
+}
+html[dir="rtl"],
+html[dir="rtl"] body,
+html[dir="rtl"] .font-display {
+  font-family: "Noto Sans Arabic", Tahoma, sans-serif !important;
+}
+html[dir="rtl"] :is(h1, h2, h3, h4, a, button, label, .eyebrow, span) {
+  letter-spacing: normal !important;
+}
+html[dir="rtl"] .text-left {
+  text-align: start;
+}
+@media (min-width: 1024px) {
+  html[dir="rtl"] .lg\:text-left {
+    text-align: start;
+  }
+}
+html[dir="rtl"] :is(input[type="email"], input[name="phone"], a[href^="tel:"], a[href^="mailto:"]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .lucide-arrow-right {
+  transform: scaleX(-1);
+}
+html[lang="el"] main h1 {
+  font-family: "Noto Sans", Georgia, serif !important;
 }

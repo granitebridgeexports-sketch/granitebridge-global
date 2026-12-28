@@ -1,27 +1,31 @@
+import { useLocalization, localizedHead } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { QuoteForm } from "@/components/site/QuoteForm";
 import { Reveal } from "@/components/site/Reveal";
 import { Mail, Phone, MapPin, MessageCircle, Users } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
+  head: localizedHead((_context, translate) => ({
     meta: [
-      { title: "Contact GraniteBridge Exports — Request a Quote in 24 Hours" },
+      { title: translate("Contact GraniteBridge Exports — Request a Quote in 24 Hours") },
       {
         name: "description",
-        content:
+        content: translate(
           "Request a quotation for Indian granite slabs, tiles, monuments, and cut-to-size. Our export desk responds within 24 hours.",
+        ),
       },
-      { property: "og:title", content: "Contact GraniteBridge Exports" },
-      { property: "og:description", content: "Get a granite export quotation in 24 hours." },
-      { property: "og:url", content: "/contact" },
+      { property: "og:title", content: translate("Contact GraniteBridge Exports") },
+      {
+        property: "og:description",
+        content: translate("Get a granite export quotation in 24 hours."),
+      },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
-  }),
+  })),
   component: ContactPage,
 });
 
 function ContactPage() {
+  const { whatsapp, translate } = useLocalization();
   const contactInfo = (
     <>
       <ContactRow
@@ -48,11 +52,11 @@ function ContactPage() {
         items={[
           {
             value: "+91 93927 53192",
-            href: "https://wa.me/919392753192?text=Hello%20GraniteBridge%20Exports%2C%20I%27m%20interested%20in%20your%20granite%20products.",
+            href: whatsapp("Hello GraniteBridge Exports, I'm interested in your granite products."),
           },
           {
             value: "+91 94924 42269",
-            href: "https://wa.me/919392753192?text=Hello%20GraniteBridge%20Exports%2C%20I%27m%20interested%20in%20your%20granite%20products.",
+            href: whatsapp("Hello GraniteBridge Exports, I'm interested in your granite products."),
           },
         ]}
       />
@@ -75,14 +79,16 @@ function ContactPage() {
         <Reveal className="lg:col-span-5">
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">Contact Our Export Desk</span>
+            <span className="eyebrow">{translate("Contact Our Export Desk")}</span>
           </div>
           <h1 className="font-display text-5xl lg:text-7xl leading-[1]">
-            Get a quotation in <span className="text-gold italic font-light">24 hours.</span>
+            {translate("Get a quotation in")}{" "}
+            <span className="text-gold italic font-light">{translate("24 hours.")}</span>
           </h1>
           <p className="mt-8 text-bone/65 leading-relaxed max-w-md">
-            Tell us about your project, destination port, and quantity. A dedicated export
-            coordinator will respond directly — no automated replies, no call centers.
+            {translate(
+              "Tell us about your project, destination port, and quantity. A dedicated export coordinator will respond directly — no automated replies, no call centers.",
+            )}
           </p>
 
           <div className="mt-14 space-y-6 hidden lg:block">{contactInfo}</div>
@@ -106,11 +112,14 @@ function ContactRow({
   label: string;
   items: { value: string; href?: string }[];
 }) {
+  const { translate } = useLocalization();
   return (
     <div className="flex items-start gap-4">
       <Icon className="size-5 text-gold mt-1" strokeWidth={1.4} />
       <div>
-        <div className="text-[10px] uppercase tracking-[0.28em] text-bone/40">{label}</div>
+        <div className="text-[10px] uppercase tracking-[0.28em] text-bone/40">
+          {translate(label)}
+        </div>
         <div className="space-y-1.5 mt-1">
           {items.map((item, idx) =>
             item.href ? (

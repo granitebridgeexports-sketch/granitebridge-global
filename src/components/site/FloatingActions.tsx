@@ -1,7 +1,9 @@
+import { useLocalization } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { ArrowUp, Phone } from "lucide-react";
 
 export function FloatingActions() {
+  const { translate, whatsapp } = useLocalization();
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 400);
@@ -16,7 +18,7 @@ export function FloatingActions() {
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="size-10 rounded-full bg-onyx text-bone border border-gold/30 flex items-center justify-center shadow-lg hover:bg-gold hover:text-onyx transition-all duration-500 hover:-translate-y-1"
-          aria-label="Back to top"
+          aria-label={translate("Back to top")}
         >
           <ArrowUp className="size-4" />
         </button>
@@ -24,16 +26,16 @@ export function FloatingActions() {
       <a
         href="tel:+919492442269"
         className="size-14 rounded-full bg-[#0070f3] text-white flex items-center justify-center shadow-2xl hover:scale-110 hover:shadow-[0_10px_20px_rgba(0,112,243,0.3)] transition-all duration-500"
-        aria-label="Call Us"
+        aria-label={translate("Call Us")}
       >
         <Phone className="size-5" />
       </a>
       <a
-        href="https://wa.me/919392753192?text=Hello%20GraniteBridge%20Exports%2C%20I%27m%20interested%20in%20your%20granite%20products."
+        href={whatsapp("Hello GraniteBridge Exports, I'm interested in your granite products.")}
         target="_blank"
         rel="noopener"
         className="size-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 hover:shadow-[0_10px_20px_rgba(37,211,102,0.3)] transition-all duration-500"
-        aria-label="WhatsApp"
+        aria-label={translate("WhatsApp")}
       >
         <svg
           viewBox="0 0 448 512"

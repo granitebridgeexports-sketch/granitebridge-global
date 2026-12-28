@@ -1,7 +1,5 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { nitro } from "nitro/vite";
-import tsconfigPaths from "vite-tsconfig-paths";
-import tailwindcss from "@tailwindcss/vite";
 
 // SKIP_NITRO=1 is set by the dev script so Nitro's Vercel SSR bundle
 // compilation is bypassed in development (it consumes 4GB+ RAM → OOM crash).
@@ -17,8 +15,6 @@ export default defineConfig({
       sourcemap: false,
     },
     plugins: [
-      tsconfigPaths(),
-      tailwindcss(),
       // Only run Nitro during production builds
       ...(!skipNitro ? [nitro({ preset: "vercel" })] : []),
     ],

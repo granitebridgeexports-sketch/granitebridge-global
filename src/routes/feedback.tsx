@@ -1,26 +1,31 @@
+import { useLocalization, localizedHead } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/feedback")({
-  head: () => ({
+  head: localizedHead((_context, translate) => ({
     meta: [
-      { title: "Customer Feedback — Trusted by Builders & Architects Worldwide | GraniteBridge" },
+      {
+        title: translate(
+          "Customer Feedback — Trusted by Builders & Architects Worldwide | GraniteBridge",
+        ),
+      },
       {
         name: "description",
-        content:
+        content: translate(
           "See what our customers say about the quality, finish, packaging, and professionalism of GraniteBridge Exports Pvt Ltd. Trusted by builders, architects, and homeowners worldwide.",
+        ),
       },
-      { property: "og:title", content: "Customer Feedback | GraniteBridge Exports" },
+      { property: "og:title", content: translate("Customer Feedback | GraniteBridge Exports") },
       {
         property: "og:description",
-        content:
+        content: translate(
           "Trusted by builders, architects & homeowners worldwide. Read testimonials from our global customers.",
+        ),
       },
-      { property: "og:url", content: "/feedback" },
     ],
-    links: [{ rel: "canonical", href: "/feedback" }],
-  }),
+  })),
   component: FeedbackPage,
 });
 
@@ -116,19 +121,23 @@ function StatCounter({
   label: string;
   isVisible: boolean;
 }) {
+  const { translate } = useLocalization();
   const count = useCountUp(value, isVisible);
   return (
     <div className="text-center px-4">
       <div className="font-display text-5xl lg:text-6xl" style={{ color: "#D4AF37" }}>
         {count}
-        {suffix}
+        {translate(suffix)}
       </div>
-      <div className="mt-3 text-[11px] uppercase tracking-[0.28em] text-white/50">{label}</div>
+      <div className="mt-3 text-[11px] uppercase tracking-[0.28em] text-white/50">
+        {translate(label)}
+      </div>
     </div>
   );
 }
 
 function FeedbackPage() {
+  const { translate } = useLocalization();
   const statsRef = useRef<HTMLDivElement>(null);
   const [statsVisible, setStatsVisible] = useState(false);
 
@@ -173,18 +182,18 @@ function FeedbackPage() {
           <Reveal>
             <div className="flex items-center justify-center gap-3 mb-6">
               <span className="hairline" />
-              <span className="eyebrow">Customer Feedback</span>
+              <span className="eyebrow">{translate("Customer Feedback")}</span>
               <span className="hairline" />
             </div>
             <h1
               className="font-display text-4xl sm:text-5xl lg:text-7xl leading-[1.08] max-w-4xl mx-auto"
               style={{ color: "#F7F5F2" }}
             >
-              Trusted by Builders,{" "}
+              {translate("Trusted by Builders,")}{" "}
               <span className="italic font-light" style={{ color: "#D4AF37" }}>
-                Architects & Homeowners
+                {translate("Architects & Homeowners")}
               </span>{" "}
-              Worldwide
+              {translate("Worldwide")}
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
@@ -192,8 +201,9 @@ function FeedbackPage() {
               className="mt-8 text-base lg:text-lg leading-relaxed max-w-2xl mx-auto"
               style={{ color: "rgba(247,245,242,0.6)" }}
             >
-              See what our customers say about the quality, finish, packaging, and professionalism
-              of GraniteBridge Exports Pvt Ltd.
+              {translate(
+                "See what our customers say about the quality, finish, packaging, and professionalism of GraniteBridge Exports Pvt Ltd.",
+              )}
             </p>
           </Reveal>
         </div>
@@ -230,7 +240,7 @@ function FeedbackPage() {
           <Reveal>
             <div className="flex items-center justify-center gap-3 mb-16">
               <span className="hairline" />
-              <span className="eyebrow">Our Achievements</span>
+              <span className="eyebrow">{translate("Our Achievements")}</span>
               <span className="hairline" />
             </div>
           </Reveal>
@@ -276,28 +286,29 @@ function FeedbackPage() {
           <Reveal>
             <div className="flex items-center justify-center gap-3 mb-8">
               <span className="hairline" />
-              <span className="eyebrow">Start Your Project</span>
+              <span className="eyebrow">{translate("Start Your Project")}</span>
               <span className="hairline" />
             </div>
             <h2
               className="font-display text-4xl lg:text-6xl leading-[1.1] max-w-3xl mx-auto"
               style={{ color: "#F7F5F2" }}
             >
-              Ready to Start Your{" "}
+              {translate("Ready to Start Your")}{" "}
               <span className="italic font-light" style={{ color: "#D4AF37" }}>
-                Project?
+                {translate("Project?")}
               </span>
             </h2>
             <p
               className="mt-6 text-base leading-relaxed max-w-xl mx-auto"
               style={{ color: "rgba(247,245,242,0.6)" }}
             >
-              Join hundreds of satisfied customers and source premium granite directly from
-              GraniteBridge Exports Pvt Ltd.
+              {translate(
+                "Join hundreds of satisfied customers and source premium granite directly from GraniteBridge Exports Pvt Ltd.",
+              )}
             </p>
             <div className="mt-12">
               <Link to="/contact" className="btn-gold">
-                Request a Quote
+                {translate("Request a Quote")}
               </Link>
             </div>
           </Reveal>
@@ -327,6 +338,7 @@ function TestimonialCard({
   initials: string;
   quote: string;
 }) {
+  const { translate } = useLocalization();
   return (
     <div
       className="group relative flex flex-col p-8 rounded-sm h-full"
@@ -378,7 +390,7 @@ function TestimonialCard({
         className="flex-1 text-sm leading-relaxed mb-8"
         style={{ color: "rgba(247,245,242,0.7)" }}
       >
-        &ldquo;{quote}&rdquo;
+        &ldquo;{translate(quote)}&rdquo;
       </blockquote>
 
       {/* Author */}
@@ -403,7 +415,7 @@ function TestimonialCard({
             className="text-[11px] mt-0.5 uppercase tracking-[0.18em]"
             style={{ color: "rgba(212,175,55,0.75)" }}
           >
-            {role} · {location}
+            {translate(role)} · {translate(location)}
           </div>
         </div>
       </div>

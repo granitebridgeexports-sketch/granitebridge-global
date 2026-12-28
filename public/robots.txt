@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://granitebridgeexports.in/sitemap.xml

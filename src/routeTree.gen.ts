@@ -17,8 +17,9 @@ import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
+import { Route as ProductsSlugRouteImport } from './routes/products_.$slug'
 import { Route as ExporterCountryRouteImport } from './routes/exporter.$country'
+import { Route as ApiSubmitQuoteRouteImport } from './routes/api.submit-quote'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -61,13 +62,18 @@ const IndexRoute = IndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ProductsRoute,
+  id: '/products_/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ExporterCountryRoute = ExporterCountryRouteImport.update({
   id: '/exporter/$country',
   path: '/exporter/$country',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSubmitQuoteRoute = ApiSubmitQuoteRouteImport.update({
+  id: '/api/submit-quote',
+  path: '/api/submit-quote',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -78,8 +84,9 @@ export interface FileRoutesByFullPath {
   '/feedback': typeof FeedbackRoute
   '/markets': typeof MarketsRoute
   '/process': typeof ProcessRoute
-  '/products': typeof ProductsRouteWithChildren
+  '/products': typeof ProductsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/submit-quote': typeof ApiSubmitQuoteRoute
   '/exporter/$country': typeof ExporterCountryRoute
   '/products/$slug': typeof ProductsSlugRoute
 }
@@ -90,8 +97,9 @@ export interface FileRoutesByTo {
   '/feedback': typeof FeedbackRoute
   '/markets': typeof MarketsRoute
   '/process': typeof ProcessRoute
-  '/products': typeof ProductsRouteWithChildren
+  '/products': typeof ProductsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/submit-quote': typeof ApiSubmitQuoteRoute
   '/exporter/$country': typeof ExporterCountryRoute
   '/products/$slug': typeof ProductsSlugRoute
 }
@@ -103,10 +111,11 @@ export interface FileRoutesById {
   '/feedback': typeof FeedbackRoute
   '/markets': typeof MarketsRoute
   '/process': typeof ProcessRoute
-  '/products': typeof ProductsRouteWithChildren
+  '/products': typeof ProductsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/submit-quote': typeof ApiSubmitQuoteRoute
   '/exporter/$country': typeof ExporterCountryRoute
-  '/products/$slug': typeof ProductsSlugRoute
+  '/products_/$slug': typeof ProductsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/process'
     | '/products'
     | '/sitemap.xml'
+    | '/api/submit-quote'
     | '/exporter/$country'
     | '/products/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/process'
     | '/products'
     | '/sitemap.xml'
+    | '/api/submit-quote'
     | '/exporter/$country'
     | '/products/$slug'
   id:
@@ -143,8 +154,9 @@ export interface FileRouteTypes {
     | '/process'
     | '/products'
     | '/sitemap.xml'
+    | '/api/submit-quote'
     | '/exporter/$country'
-    | '/products/$slug'
+    | '/products_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -154,9 +166,11 @@ export interface RootRouteChildren {
   FeedbackRoute: typeof FeedbackRoute
   MarketsRoute: typeof MarketsRoute
   ProcessRoute: typeof ProcessRoute
-  ProductsRoute: typeof ProductsRouteWithChildren
+  ProductsRoute: typeof ProductsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiSubmitQuoteRoute: typeof ApiSubmitQuoteRoute
   ExporterCountryRoute: typeof ExporterCountryRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -217,12 +231,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/products/$slug': {
-      id: '/products/$slug'
-      path: '/$slug'
+    '/products_/$slug': {
+      id: '/products_/$slug'
+      path: '/products/$slug'
       fullPath: '/products/$slug'
       preLoaderRoute: typeof ProductsSlugRouteImport
-      parentRoute: typeof ProductsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/exporter/$country': {
       id: '/exporter/$country'
@@ -231,20 +245,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExporterCountryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/submit-quote': {
+      id: '/api/submit-quote'
+      path: '/api/submit-quote'
+      fullPath: '/api/submit-quote'
+      preLoaderRoute: typeof ApiSubmitQuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
-
-interface ProductsRouteChildren {
-  ProductsSlugRoute: typeof ProductsSlugRoute
-}
-
-const ProductsRouteChildren: ProductsRouteChildren = {
-  ProductsSlugRoute: ProductsSlugRoute,
-}
-
-const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
-  ProductsRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -253,9 +262,11 @@ const rootRouteChildren: RootRouteChildren = {
   FeedbackRoute: FeedbackRoute,
   MarketsRoute: MarketsRoute,
   ProcessRoute: ProcessRoute,
-  ProductsRoute: ProductsRouteWithChildren,
+  ProductsRoute: ProductsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiSubmitQuoteRoute: ApiSubmitQuoteRoute,
   ExporterCountryRoute: ExporterCountryRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

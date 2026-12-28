@@ -1,8 +1,10 @@
+import { useLocalization } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { PRODUCTS } from "@/lib/products";
 
 export function SiteFooter() {
+  const { translate, href, whatsapp } = useLocalization();
   return (
     <footer className="bg-[#0F0F0F] text-bone/70 border-t border-white/5">
       <div className="container-wide py-20">
@@ -23,8 +25,9 @@ export function SiteFooter() {
               </div>
             </div>
             <p className="mt-6 text-sm leading-relaxed max-w-sm">
-              A professional Indian granite export company connecting the world's buyers with
-              high-quality natural stone from India's finest quarries.
+              {translate(
+                "A professional Indian granite export company connecting the world's buyers with high-quality natural stone from India's finest quarries.",
+              )}
             </p>
             <div className="mt-8 space-y-3 text-sm">
               <a
@@ -49,43 +52,47 @@ export function SiteFooter() {
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="size-4 text-gold mt-0.5" />
-                <span>Khammam · Telangana · India</span>
+                <span>{translate("Khammam · Telangana · India")}</span>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-2">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-gold mb-5">Company</div>
+            <div className="text-[10px] uppercase tracking-[0.3em] text-gold mb-5">
+              {translate("Company")}
+            </div>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link to="/about" className="hover:text-gold transition">
-                  About Us
+                  {translate("About Us")}
                 </Link>
               </li>
               <li>
                 <Link to="/process" className="hover:text-gold transition">
-                  Export Process
+                  {translate("Export Process")}
                 </Link>
               </li>
               <li>
                 <Link to="/markets" className="hover:text-gold transition">
-                  Markets
+                  {translate("Markets")}
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-gold transition">
-                  Contact
+                  {translate("Contact")}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-gold mb-5">Products</div>
+            <div className="text-[10px] uppercase tracking-[0.3em] text-gold mb-5">
+              {translate("Products")}
+            </div>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link to="/products" className="hover:text-gold transition">
-                  All Products
+                  {translate("All Products")}
                 </Link>
               </li>
               {PRODUCTS.map((p) => (
@@ -100,8 +107,8 @@ export function SiteFooter() {
                 </li>
               ))}
               <li>
-                <a href="/#premium-stone-collection" className="hover:text-gold transition">
-                  Premium Collection
+                <a href={href("/#premium-stone-collection")} className="hover:text-gold transition">
+                  {translate("Premium Collection")}
                 </a>
               </li>
             </ul>
@@ -109,26 +116,29 @@ export function SiteFooter() {
 
           <div className="lg:col-span-4">
             <div className="text-[10px] uppercase tracking-[0.3em] text-gold mb-5">
-              B2B Export Support
+              {translate("B2B Export Support")}
             </div>
             <p className="text-sm mb-6 leading-relaxed">
-              Request our premium stone digital catalogue, inspection reports, or contact our
-              coordinators directly.
+              {translate(
+                "Request our premium stone digital catalogue, inspection reports, or contact our coordinators directly.",
+              )}
             </p>
             <div className="flex flex-col gap-3">
               <Link
                 to="/contact"
                 className="btn-gold !py-2.5 !px-5 text-center rounded-full text-xs"
               >
-                Request Catalogue
+                {translate("Request Catalogue")}
               </Link>
               <a
-                href="https://wa.me/919392753192?text=Hello%20GraniteBridge%20Exports%2C%20I%20would%20like%20to%20request%20your%20granite%20catalogue%20and%20price%20sheet."
+                href={whatsapp(
+                  "Hello GraniteBridge Exports, I would like to request your granite catalogue and price sheet.",
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 border border-gold/40 hover:border-gold bg-transparent text-gold hover:bg-gold/10 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all duration-300"
               >
-                WhatsApp Us
+                {translate("WhatsApp Us")}
               </a>
             </div>
           </div>
@@ -136,17 +146,18 @@ export function SiteFooter() {
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 text-xs text-bone/40">
           <div>
-            © {new Date().getFullYear()} GraniteBridge Exports Pvt Ltd. All rights reserved.
+            © {new Date().getFullYear()}{" "}
+            {translate("GraniteBridge Exports Pvt Ltd. All rights reserved.")}
           </div>
           <div className="flex gap-6">
             <Link to="/" className="hover:text-gold transition">
-              Privacy Policy
+              {translate("Privacy Policy")}
             </Link>
             <Link to="/process" className="hover:text-gold transition">
-              Quality Control
+              {translate("Quality Control")}
             </Link>
             <Link to="/markets" className="hover:text-gold transition">
-              Global Export Policy
+              {translate("Global Export Policy")}
             </Link>
           </div>
         </div>

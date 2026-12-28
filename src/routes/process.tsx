@@ -1,3 +1,4 @@
+import { useLocalization, localizedHead } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import factoryImg from "@/assets/factory.jpg";
 import { Reveal } from "@/components/site/Reveal";
@@ -51,27 +52,31 @@ const STEPS = [
 ];
 
 export const Route = createFileRoute("/process")({
-  head: () => ({
+  head: localizedHead((_context, translate) => ({
     meta: [
-      { title: "Export Process — How GraniteBridge Delivers Container Loads | GraniteBridge" },
+      {
+        title: translate(
+          "Export Process — How GraniteBridge Delivers Container Loads | GraniteBridge",
+        ),
+      },
       {
         name: "description",
-        content:
+        content: translate(
           "Nine deliberate stages from quarry selection to delivery at your destination port. Quality, documentation, and timing under one roof.",
+        ),
       },
-      { property: "og:title", content: "Granite Export Process | GraniteBridge" },
+      { property: "og:title", content: translate("Granite Export Process | GraniteBridge") },
       {
         property: "og:description",
-        content: "From quarry to your destination port — nine deliberate stages.",
+        content: translate("From quarry to your destination port — nine deliberate stages."),
       },
-      { property: "og:url", content: "/process" },
     ],
-    links: [{ rel: "canonical", href: "/process" }],
-  }),
+  })),
   component: ProcessPage,
 });
 
 function ProcessPage() {
+  const { translate } = useLocalization();
   return (
     <>
       <section className="relative pt-40 pb-24 bg-onyx text-bone overflow-hidden">
@@ -84,12 +89,14 @@ function ProcessPage() {
         <div className="container-wide relative">
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">The Export Process</span>
+            <span className="eyebrow">{translate("The Export Process")}</span>
           </div>
           <h1 className="font-display text-5xl lg:text-7xl max-w-4xl leading-[1]">
-            Nine stages.
+            {translate("Nine stages.")}
             <br />
-            <span className="italic text-gold font-light">One accountable team.</span>
+            <span className="italic text-gold font-light">
+              {translate("One accountable team.")}
+            </span>
           </h1>
         </div>
       </section>
@@ -100,19 +107,19 @@ function ProcessPage() {
             <Reveal key={s.n} delay={i * 0.04}>
               <div className="group relative border border-white/5 bg-[#1A1A1A]/35 backdrop-blur-sm p-10 hover:border-gold/40 hover:bg-[#1A1A1A]/60 transition-all duration-500 h-full shadow-lg">
                 <div className="font-display text-6xl text-gold/20 group-hover:text-gold transition-all duration-500">
-                  {s.n}
+                  {translate(s.n)}
                 </div>
                 <h2 className="font-display text-2xl mt-4 text-bone group-hover:text-gold transition-colors duration-300">
-                  {s.t}
+                  {translate(s.t)}
                 </h2>
-                <p className="mt-3 text-sm text-bone/60 leading-relaxed">{s.d}</p>
+                <p className="mt-3 text-sm text-bone/60 leading-relaxed">{translate(s.d)}</p>
               </div>
             </Reveal>
           ))}
         </div>
         <div className="container-wide mt-20 text-center">
           <Link to="/contact" className="btn-gold rounded-full">
-            Start Your Order
+            {translate("Start Your Order")}
           </Link>
         </div>
       </section>

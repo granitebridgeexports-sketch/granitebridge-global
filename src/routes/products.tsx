@@ -1,45 +1,53 @@
+import { useLocalization, localizedHead } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PRODUCTS } from "@/lib/products";
 import { Reveal } from "@/components/site/Reveal";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/products")({
-  head: () => ({
+  head: localizedHead((_context, translate) => ({
     meta: [
-      { title: "Granite Catalogue — Black, White, Grey, Brown, Red & Monument | GraniteBridge" },
+      {
+        title: translate(
+          "Granite Catalogue — Black, White, Grey, Brown, Red & Monument | GraniteBridge",
+        ),
+      },
       {
         name: "description",
-        content:
+        content: translate(
           "Browse our premium Indian granite catalogue — Absolute Black, Kashmir White, Steel Grey, Tan Brown, Imperial Red, and Monument series. Slabs, tiles, cut-to-size.",
+        ),
       },
-      { property: "og:title", content: "Granite Catalogue | GraniteBridge Exports" },
+      { property: "og:title", content: translate("Granite Catalogue | GraniteBridge Exports") },
       {
         property: "og:description",
-        content:
+        content: translate(
           "Premium Indian granite — slabs, tiles, monuments — ready for international export.",
+        ),
       },
-      { property: "og:url", content: "/products" },
     ],
-    links: [{ rel: "canonical", href: "/products" }],
-  }),
+  })),
   component: ProductsPage,
 });
 
 function ProductsPage() {
+  const { translate } = useLocalization();
   return (
     <>
       <section className="pt-40 pb-20 bg-bone border-b border-onyx/5">
         <div className="container-wide">
           <div className="flex items-center gap-3 mb-6">
             <span className="hairline" />
-            <span className="eyebrow">Catalogue</span>
+            <span className="eyebrow">{translate("Catalogue")}</span>
           </div>
           <h1 className="font-display text-5xl lg:text-7xl max-w-4xl text-onyx leading-[1]">
-            Premium Indian granite, <span className="italic text-gold">curated for export.</span>
+            {translate("Premium Indian granite,")}{" "}
+            <span className="italic text-gold">{translate("curated for export.")}</span>
           </h1>
           <p className="mt-8 max-w-2xl text-onyx/65 text-lg leading-relaxed">
-            Six core families. Fifty plus varieties. Available as slabs, tiles, cut-to-size, and
-            finished monuments — packed in ISPM-15 crates and ready for container shipment.
+            {translate(
+              "Six core families. Fifty plus varieties. Available as slabs, tiles, cut-to-size, and finished monuments — packed in ISPM-15 crates and ready for container shipment.",
+            )}
           </p>
         </div>
       </section>
@@ -66,7 +74,7 @@ function ProductsPage() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="text-[10px] uppercase tracking-[0.28em] text-gold font-semibold">
-                        {p.family} Granite
+                        {translate(p.family + " Granite")}
                       </span>
                       <span className="text-[10px] text-onyx/50">
                         {p.origin.split(",")[1] || p.origin}
@@ -78,30 +86,36 @@ function ProductsPage() {
                     {/* Best For */}
                     <div className="flex items-center gap-1.5 flex-wrap mt-2.5">
                       <span className="text-[9px] uppercase tracking-[0.22em] text-gold font-semibold shrink-0">
-                        Best For
+                        {translate("Best For")}
                       </span>
                       {p.bestFor.map((label) => (
                         <span
                           key={label}
                           className="text-[9px] uppercase tracking-[0.16em] text-onyx/50 border border-onyx/15 px-2 py-0.5 rounded-full"
                         >
-                          {label}
+                          {translate(label)}
                         </span>
                       ))}
                     </div>
-                    <p className="text-sm text-onyx/55 mt-3 leading-relaxed">{p.description}</p>
+                    <p className="text-sm text-onyx/55 mt-3 leading-relaxed">
+                      {translate(p.description)}
+                    </p>
                   </div>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-[#E5E2DD] flex flex-col gap-2">
                   <div className="flex justify-between text-[11px] text-onyx/50">
-                    <span>Thickness: {p.thickness.slice(0, 2).join(" / ")}</span>
-                    <span>Finishes: {p.finishes.slice(0, 2).join(", ")}</span>
+                    <span>
+                      {translate("Thickness:")} {p.thickness.slice(0, 2).join(" / ")}
+                    </span>
+                    <span>
+                      {translate("Finishes:")} {p.finishes.slice(0, 2).join(", ")}
+                    </span>
                   </div>
                   <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-gold mt-1">
-                    <span>View Specifications</span>
+                    <span>{translate("View Specifications")}</span>
                     <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-300">
-                      Inquire Now <ArrowRight className="size-3" />
+                      {translate("Inquire Now")} <ArrowRight className="size-3" />
                     </span>
                   </div>
                 </div>
